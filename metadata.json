@@ -1,0 +1,9 @@
+{
+  "name": "TITAN ERP",
+  "description": "Enterprise-grade SaaS ERP with POS, Inventory, AI Marketing, and E-commerce capabilities.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

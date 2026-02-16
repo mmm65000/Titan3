@@ -5,5 +5,10 @@
     "camera",
     "microphone",
     "geolocation"
-  ]
+  ],
+  "electronConfig": {
+    "appId": "com.titan.erp",
+    "executableName": "TitanERP",
+    "publish": null
+  }
 }

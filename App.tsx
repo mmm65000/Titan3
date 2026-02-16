@@ -1,7 +1,7 @@
 import React from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AuthProvider, useAuth } from '../contexts/AuthContext';
-import { Layout } from '../components/Layout';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { Layout } from './components/Layout';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
@@ -40,7 +40,6 @@ import { ChartOfAccounts } from './pages/ChartOfAccounts';
 import { Backup } from './pages/Backup';
 import { Users } from './pages/Users';
 import { Notifications } from './pages/Notifications';
-import { Construction } from 'lucide-react';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { isAuthenticated, isLoading, daysLeftInTrial } = useAuth();

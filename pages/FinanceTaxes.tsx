@@ -50,7 +50,7 @@ export const FinanceTaxes = () => {
     doc.line(10, y, 200, y);
     y += 10;
     doc.setFontSize(14);
-    doc.setFont(undefined, 'bold');
+    doc.setFont("helvetica", 'bold');
     doc.text("Net VAT Due / صافي الضريبة المستحقة", 190, y, { align: "right" });
     doc.text("11,250.00 SAR", 20, y, { align: "left" });
 

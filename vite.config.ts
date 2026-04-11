@@ -1,17 +1,17 @@
-
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: './', // هام جداً لعمل التطبيق داخل Electron كملف محلي
+  base: './', // ضروري لعمل Electron مع المسارات النسبية في ملفات dist
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    assetsDir: 'assets',
   },
   server: {
-    port: 5173,
+    port: 3000,
     strictPort: true,
   }
 })

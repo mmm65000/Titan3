@@ -1,37 +1,43 @@
+
 import React, { useEffect, useState } from 'react';
 import { Card, Button } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { DashboardStats, InternalMessage } from '../types';
 import { TrendingUp, ShoppingBag, AlertTriangle, DollarSign, ArrowUpRight, CheckSquare, MessageSquare, Clock, MoreHorizontal, Plus } from 'lucide-react';
 import { CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, XAxis, YAxis } from 'recharts';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate } from 'react-router-dom';
 
-const StatCard = ({ title, value, subtext, icon: Icon, gradient }: any) => (
-  <Card className="relative overflow-hidden group border-white/50" noPadding variant="glass">
-    {/* Background Gradient */}
-    <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-80 transition-all duration-500 group-hover:opacity-90 group-hover:scale-105`}></div>
-    
-    {/* Glass Overlay Pattern */}
-    <div className="absolute inset-0 bg-white/10 backdrop-blur-[2px] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
-    
-    <div className="relative z-10 p-6 text-white">
-      <div className="flex justify-between items-start mb-4">
-        <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl shadow-inner border border-white/20">
-          <Icon size={24} className="text-white" />
+const StatCard = ({ title, value, subtext, icon: Icon, gradient }: any) => {
+  const { showToast } = useUI();
+  return (
+    <Card className="relative overflow-hidden group border-white/50" noPadding variant="glass">
+      {/* Background Gradient */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-80 transition-all duration-500 group-hover:opacity-90 group-hover:scale-105`}></div>
+      
+      {/* Glass Overlay Pattern */}
+      <div className="absolute inset-0 bg-white/10 backdrop-blur-[2px] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-20"></div>
+      
+      <div className="relative z-10 p-6 text-white">
+        <div className="flex justify-between items-start mb-4">
+          <div className="p-3 bg-white/20 backdrop-blur-md rounded-2xl shadow-inner border border-white/20">
+            <Icon size={24} className="text-white" />
+          </div>
+          <button className="text-white/60 hover:text-white" onClick={() => showToast(title)}><MoreHorizontal size={20}/></button>
         </div>
-        <button className="text-white/60 hover:text-white" onClick={() => alert(title)}><MoreHorizontal size={20}/></button>
+        
+        <h3 className="text-3xl font-black mb-1 tracking-tight drop-shadow-md">{value}</h3>
+        <p className="text-blue-50 font-medium text-sm opacity-90">{title}</p>
+        
+        <div className="mt-4 flex items-center gap-2 text-sm bg-black/10 w-fit px-3 py-1 rounded-full backdrop-blur-md border border-white/10 shadow-sm">
+          <ArrowUpRight size={14} className="text-emerald-300" />
+          <span className="font-bold">{subtext}</span>
+        </div>
       </div>
-      
-      <h3 className="text-3xl font-black mb-1 tracking-tight drop-shadow-md">{value}</h3>
-      <p className="text-blue-50 font-medium text-sm opacity-90">{title}</p>
-      
-      <div className="mt-4 flex items-center gap-2 text-sm bg-black/10 w-fit px-3 py-1 rounded-full backdrop-blur-md border border-white/10 shadow-sm">
-        <ArrowUpRight size={14} className="text-emerald-300" />
-        <span className="font-bold">{subtext}</span>
-      </div>
-    </div>
-  </Card>
-);
+    </Card>
+  );
+};
 
 export const Dashboard = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null);

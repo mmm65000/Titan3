@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Plus, CheckCircle, FileText, Printer, Mail, Clock, XCircle, ArrowRight, X, Save } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 const QuoteModal = ({ isOpen, onClose, onSave }: { isOpen: boolean; onClose: () => void; onSave: (q: any) => void }) => {
   const [formData, setFormData] = useState({ customer: '', itemsCount: 1, total: 0 });
@@ -40,6 +41,7 @@ const QuoteModal = ({ isOpen, onClose, onSave }: { isOpen: boolean; onClose: () 
 };
 
 export const Quotes = () => {
+  const { showToast } = useUI();
   const [quotes, setQuotes] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -70,7 +72,7 @@ export const Quotes = () => {
   const handleConvert = (id: string) => {
     db.convertQuoteToSale(id);
     setQuotes(prev => prev.map(q => q.id === id ? { ...q, status: 'ACCEPTED' } : q));
-    alert('تم تحويل العرض إلى فاتورة مبيعات بنجاح');
+    showToast('تم تحويل العرض إلى فاتورة مبيعات بنجاح', 'success');
   };
 
   const getStatusBadge = (status: string) => {

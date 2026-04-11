@@ -281,7 +281,7 @@ export const POS = () => {
     doc.text(tax.toFixed(2), 75, y, { align: 'right' });
     y += 6;
     doc.setFontSize(12);
-    doc.setFont(undefined, 'bold');
+    doc.setFont("helvetica", 'bold');
     doc.text("Grand Total:", 5, y);
     doc.text(total.toFixed(2), 75, y, { align: 'right' });
     

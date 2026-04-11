@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Landmark, Wallet, ArrowRightLeft, TrendingUp, TrendingDown, Save } from 'lucide-react';
 
 export const Treasury = () => {
+  const { showToast } = useUI();
   const [accounts, setAccounts] = useState<any[]>([]);
   const [showTransfer, setShowTransfer] = useState(false);
   const [transferData, setTransferData] = useState({ from: '', to: '', amount: 0 });
@@ -15,16 +17,16 @@ export const Treasury = () => {
   const handleTransfer = (e: React.FormEvent) => {
     e.preventDefault();
     if (transferData.from === transferData.to) {
-        alert('لا يمكن التحويل لنفس الحساب');
+        showToast('لا يمكن التحويل لنفس الحساب', 'error');
         return;
     }
     const success = db.transferFunds(transferData.from, transferData.to, transferData.amount);
     if (success) {
-      alert('تم التحويل بنجاح');
+      showToast('تم التحويل بنجاح', 'success');
       setShowTransfer(false);
       setTransferData({ from: '', to: '', amount: 0 });
     } else {
-      alert('رصيد الحساب المحول منه غير كافٍ');
+      showToast('رصيد الحساب المحول منه غير كافٍ', 'error');
     }
   };
 

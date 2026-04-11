@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Star, MessageSquare, ThumbsUp, X, Check, Send } from 'lucide-react';
 
 export const Reviews = () => {
+  const { showToast } = useUI();
   const [reviews, setReviews] = useState<any[]>([]);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [replyText, setReplyText] = useState('');
@@ -23,7 +25,7 @@ export const Reviews = () => {
       setReviews(db.getReviews());
       setReplyingTo(null);
       setReplyText('');
-      alert('تم إرسال الرد بنجاح');
+      showToast('تم إرسال الرد بنجاح', 'success');
   };
 
   return (

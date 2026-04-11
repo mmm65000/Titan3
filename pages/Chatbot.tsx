@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Bot, MessageSquare, Save, Power, Settings } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const Chatbot = () => {
+  const { showToast } = useUI();
   const [config, setConfig] = useState({
     enabled: true,
     welcomeMessage: 'مرحباً بك! كيف يمكنني مساعدتك اليوم؟',
@@ -25,7 +27,7 @@ export const Chatbot = () => {
 
   const handleSave = () => {
     db.saveChatbotConfig({ ...config, faqs });
-    alert('تم حفظ إعدادات الرد الآلي بنجاح');
+    showToast('تم حفظ إعدادات الرد الآلي بنجاح', 'success');
   };
 
   return (

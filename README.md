@@ -1,12 +1,12 @@
 
 # TITAN ERP System
 
-نظام تخطيط موارد المؤسسات متكامل (POS, HR, CRM, Finance) مبني باستخدام تقنيات الويب الحديثة ويعمل كتطبيق سطح مكتب.
+نظام تخطيط موارد المؤسسات متكامل (POS, HR, CRM, Finance) مبني باستخدام تقنيات الويب الحديثة.
 
 ## 🛠 التقنيات المستخدمة
 - **Frontend**: React + TypeScript + Tailwind CSS
-- **Backend/Desktop**: Electron + Better-SQLite3
 - **Design**: Glassmorphism UI
+- **Persistence**: LocalStorage (Web Storage)
 
 ## 🚀 التشغيل لأول مرة (Development)
 
@@ -15,24 +15,23 @@
    npm install
    ```
 
-2. تشغيل وضع التطوير (واجهة + إلكترون):
+2. تشغيل وضع التطوير:
    ```bash
-   npm run electron:dev
+   npm run dev
    ```
 
-## 📦 بناء النسخة النهائية (Production EXE)
+## 📦 بناء النسخة النهائية (Production)
 
-لإنشاء ملف التثبيت `.exe`:
+لإنشاء ملفات الإنتاج:
 
-1. تأكد من وجود أيقونة التطبيق في المسار `assets/icon.png`.
-2. نفذ الأمر التالي:
+1. نفذ الأمر التالي:
    ```bash
-   npm run electron:build
+   npm run build
    ```
-3. ستجد ملف التثبيت في مجلد `release`.
+2. ستجد ملفات الإنتاج في مجلد `dist`.
 
 ## 🗄 قاعدة البيانات
-يتم إنشاء قاعدة البيانات `titan_erp_v1.db` تلقائياً في مجلد بيانات المستخدم (AppData) عند تشغيل التطبيق لأول مرة.
+يتم حفظ البيانات تلقائياً في المتصفح (LocalStorage). يوصى بعمل نسخ احتياطي دوري من صفحة "النسخ الاحتياطي" داخل النظام.
 
 ---
 © 2024 TITAN ERP Team

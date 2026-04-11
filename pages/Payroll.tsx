@@ -1,25 +1,38 @@
 import React, { useState } from 'react';
-import { Card, Button } from '../components/GlassUI';
-import { DollarSign, CheckCircle, Calendar, AlertTriangle } from 'lucide-react';
+import { Card, Button, ConfirmModal } from '../components/GlassUI';
+import { CheckCircle, Calendar, AlertTriangle } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const Payroll = () => {
+  const { showToast } = useUI();
   const employees = db.getEmployees();
   const [isApproved, setIsApproved] = useState(false);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   
   const totalPayroll = employees.reduce((acc, curr) => acc + curr.salary + 500, 0);
 
   const handleApprove = () => {
     if (isApproved) return;
-    if (confirm('هل أنت متأكد من اعتماد الرواتب؟ سيتم إنشاء قيد مصروفات وخصم المبلغ من الخزينة.')) {
-      db.processPayroll(totalPayroll);
-      setIsApproved(true);
-      alert('تم اعتماد الرواتب وتسجيل العملية بنجاح.');
-    }
+    setIsConfirmOpen(true);
+  };
+
+  const executeApprove = () => {
+    db.processPayroll(totalPayroll);
+    setIsApproved(true);
+    showToast('تم اعتماد الرواتب وتسجيل العملية بنجاح.', 'success');
+    setIsConfirmOpen(false);
   };
 
   return (
     <div className="space-y-6">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="اعتماد الرواتب"
+        message="هل أنت متأكد من اعتماد الرواتب؟ سيتم إنشاء قيد مصروفات وخصم المبلغ من الخزينة."
+        onConfirm={executeApprove}
+        onCancel={() => setIsConfirmOpen(false)}
+      />
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-black text-slate-800">الرواتب والأجور</h1>

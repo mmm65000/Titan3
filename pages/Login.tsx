@@ -1,10 +1,14 @@
+
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useUI } from '../contexts/UIContext';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate, Link } from 'react-router-dom';
 import { Input, Button, Card } from '../components/GlassUI';
 import { motion } from 'framer-motion';
 
 export const Login = () => {
+  const { showToast } = useUI();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useAuth();
@@ -16,7 +20,7 @@ export const Login = () => {
     if (success) {
       navigate('/');
     } else {
-      alert('بيانات الدخول غير صحيحة (جرب admin / password)');
+      showToast('بيانات الدخول غير صحيحة (جرب admin / password)', 'error');
     }
   };
 

@@ -123,3 +123,87 @@ export const ConfirmationModal = ({ isOpen, onClose, onConfirm, title, message }
       </div>
   )
 }
+
+// --- Toast ---
+export interface ToastProps {
+  message: string;
+  type?: 'success' | 'error' | 'info' | 'warning';
+  onClose: () => void;
+}
+
+export const Toast: React.FC<ToastProps> = ({ message, type = 'info', onClose }) => {
+  const colors = {
+    success: 'bg-emerald-500 text-white',
+    error: 'bg-red-500 text-white',
+    info: 'bg-blue-500 text-white',
+    warning: 'bg-amber-500 text-white'
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50, x: '-50%' }}
+      animate={{ opacity: 1, y: 0, x: '-50%' }}
+      exit={{ opacity: 0, y: 50, x: '-50%' }}
+      className={`fixed bottom-8 left-1/2 z-[200] px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 ${colors[type]}`}
+    >
+      <span className="font-bold">{message}</span>
+      <button onClick={onClose} className="hover:opacity-70">
+        <X size={18} />
+      </button>
+    </motion.div>
+  );
+};
+
+interface ConfirmModalProps {
+  isOpen: boolean;
+  title: string;
+  message: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+  confirmText?: string;
+  cancelText?: string;
+  variant?: 'danger' | 'primary';
+}
+
+export const ConfirmModal = ({ 
+  isOpen, 
+  title, 
+  message, 
+  onConfirm, 
+  onCancel, 
+  confirmText = 'تأكيد', 
+  cancelText = 'إلغاء',
+  variant = 'primary'
+}: ConfirmModalProps) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        className="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl border border-white/60"
+      >
+        <h3 className="text-2xl font-black text-slate-800 mb-2">{title}</h3>
+        <p className="text-slate-500 mb-8 leading-relaxed">{message}</p>
+        
+        <div className="flex gap-3">
+          <Button 
+            variant={variant === 'danger' ? 'danger' : 'primary'} 
+            className="flex-1 py-3" 
+            onClick={onConfirm}
+          >
+            {confirmText}
+          </Button>
+          <Button 
+            variant="glass" 
+            className="flex-1 py-3" 
+            onClick={onCancel}
+          >
+            {cancelText}
+          </Button>
+        </div>
+      </motion.div>
+    </div>
+  );
+};

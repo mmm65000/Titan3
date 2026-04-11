@@ -1,11 +1,15 @@
+
 import React, { useEffect, useState, useRef } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Globe, Palette, Layout, Image as ImageIcon, Save, Copy, CreditCard, Wallet, Banknote, ShoppingBag, ArrowRight, CheckCircle } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Tenant } from '../types';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate } from 'react-router-dom';
 
 export const EStoreSettings = () => {
+  const { showToast } = useUI();
   const [storeId, setStoreId] = useState('demo-store');
   const [tenant, setTenant] = useState<Tenant | null>(null);
   const [copied, setCopied] = useState(false);
@@ -48,7 +52,7 @@ export const EStoreSettings = () => {
   const handleSave = () => {
     if (tenant) {
       db.updateTenant({...tenant, id: storeId});
-      alert('تم حفظ الإعدادات بنجاح');
+      showToast('تم حفظ الإعدادات بنجاح', 'success');
     }
   };
 

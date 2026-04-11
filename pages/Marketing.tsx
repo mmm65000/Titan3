@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Sparkles, Send, Calendar, Instagram, Facebook, ArrowLeft, CheckCircle, Package, DollarSign, LayoutTemplate, Link } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Product, Campaign } from '../types';
 
 export const Marketing = () => {
+  const { showToast } = useUI();
   const [activeTab, setActiveTab] = useState<'create' | 'social'>('create');
   
   // Wizard State
@@ -58,7 +60,7 @@ export const Marketing = () => {
         status: status,
     };
     db.addCampaign(newCampaign);
-    alert(status === 'PUBLISHED' ? 'تم نشر الحملة بنجاح!' : 'تم جدولة الحملة بنجاح!');
+    showToast(status === 'PUBLISHED' ? 'تم نشر الحملة بنجاح!' : 'تم جدولة الحملة بنجاح!', 'success');
     resetWizard();
   };
 
@@ -76,7 +78,7 @@ export const Marketing = () => {
         setTimeout(() => {
             win.close();
             setLinked(prev => ({...prev, [p]: true}));
-            alert('تم ربط الحساب بنجاح!');
+            showToast('تم ربط الحساب بنجاح!', 'success');
         }, 1500);
     }
   };
@@ -200,8 +202,11 @@ export const Marketing = () => {
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="font-bold text-purple-800">✨ النتيجة المقترحة</h3>
                     <div className="flex gap-2">
-                        <Button variant="glass" className="text-xs py-1 px-3" onClick={() => navigator.clipboard.writeText(generatedContent)}>نسخ النص</Button>
-                        <Button variant="glass" className="text-xs py-1 px-3" onClick={() => alert('سيتم توليد صورة باستخدام DALL-E (محاكاة)')}>توليد صورة</Button>
+                        <Button variant="glass" className="text-xs py-1 px-3" onClick={() => {
+                          navigator.clipboard.writeText(generatedContent);
+                          showToast('تم نسخ النص إلى الحافظة', 'info');
+                        }}>نسخ النص</Button>
+                        <Button variant="glass" className="text-xs py-1 px-3" onClick={() => showToast('سيتم توليد صورة باستخدام DALL-E (محاكاة)', 'info')}>توليد صورة</Button>
                     </div>
                   </div>
                   <div className="bg-slate-50 p-6 rounded-xl text-slate-700 whitespace-pre-wrap leading-relaxed border border-slate-200 shadow-inner mb-6">

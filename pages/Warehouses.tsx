@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Button, Input } from '../components/GlassUI';
+import { Card, Button, Input, ConfirmModal } from '../components/GlassUI';
 import { MapPin, Box, Users, ArrowRightLeft, Settings, Building2, Plus, X, Save, Edit } from 'lucide-react';
 import { db } from '../services/mockDb';
 
@@ -73,6 +73,8 @@ export const Warehouses = () => {
   const [branches, setBranches] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [settingsBranch, setSettingsBranch] = useState<any>(null);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [pendingTransferBranch, setPendingTransferBranch] = useState<string | null>(null);
 
   useEffect(() => {
     setBranches(db.getBranches());
@@ -86,13 +88,24 @@ export const Warehouses = () => {
 
   const handleTransferClick = (branchName: string) => {
       // In a real app this would route to transfer page with pre-filled source
-      if(confirm(`هل تريد بدء نقل مخزون من ${branchName}؟`)) {
-          window.location.hash = '#/inventory?action=transfer';
-      }
+      setPendingTransferBranch(branchName);
+      setIsConfirmOpen(true);
+  };
+
+  const executeTransfer = () => {
+    window.location.hash = '#/inventory?action=transfer';
+    setIsConfirmOpen(false);
   };
 
   return (
     <div className="space-y-6">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="تأكيد التحويل"
+        message={`هل تريد بدء نقل مخزون من ${pendingTransferBranch}؟`}
+        onConfirm={executeTransfer}
+        onCancel={() => setIsConfirmOpen(false)}
+      />
       <BranchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onSave={handleSave} />
       <BranchSettingsModal isOpen={!!settingsBranch} onClose={() => setSettingsBranch(null)} branch={settingsBranch} />
 

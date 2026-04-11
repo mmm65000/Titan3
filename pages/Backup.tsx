@@ -1,10 +1,14 @@
-import React, { useRef } from 'react';
-import { Card, Button } from '../components/GlassUI';
+import React, { useRef, useState } from 'react';
+import { Card, Button, ConfirmModal } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Database, Upload, Download, RefreshCw, AlertTriangle, CheckCircle } from 'lucide-react';
 
 export const Backup = () => {
+  const { showToast } = useUI();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [pendingRestoreContent, setPendingRestoreContent] = useState<string | null>(null);
 
   const handleDownload = () => {
     const data = db.createBackup();
@@ -25,17 +29,32 @@ export const Backup = () => {
     const reader = new FileReader();
     reader.onload = (ev) => {
       const content = ev.target?.result as string;
-      if (confirm('هل أنت متأكد من استعادة النسخة؟ سيتم استبدال جميع البيانات الحالية.')) {
-         const success = db.restoreBackup(content);
-         if (success) alert('تم استعادة البيانات بنجاح!');
-         else alert('حدث خطأ أثناء الاستعادة، الملف قد يكون تالفاً.');
-      }
+      setPendingRestoreContent(content);
+      setIsConfirmOpen(true);
     };
     reader.readAsText(file);
   };
 
+  const executeRestore = () => {
+    if (pendingRestoreContent) {
+      const success = db.restoreBackup(pendingRestoreContent);
+      if (success) showToast('تم استعادة البيانات بنجاح!', 'success');
+      else showToast('حدث خطأ أثناء الاستعادة، الملف قد يكون تالفاً.', 'error');
+    }
+    setIsConfirmOpen(false);
+    setPendingRestoreContent(null);
+  };
+
   return (
     <div className="max-w-3xl mx-auto space-y-8 py-10">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="تأكيد الاستعادة"
+        message="هل أنت متأكد من استعادة النسخة؟ سيتم استبدال جميع البيانات الحالية."
+        onConfirm={executeRestore}
+        onCancel={() => setIsConfirmOpen(false)}
+        variant="danger"
+      />
       <div className="text-center">
         <h1 className="text-3xl font-black text-slate-800 mb-2">النسخ الاحتياطي والاستعادة</h1>
         <p className="text-slate-500">حماية بياناتك هي أولويتنا القصوى</p>

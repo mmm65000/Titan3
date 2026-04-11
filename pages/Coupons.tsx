@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Ticket, Copy, Plus, Calendar, Trash2 } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 interface Coupon {
   id: string;
@@ -14,6 +15,7 @@ interface Coupon {
 }
 
 export const Coupons = () => {
+  const { showToast } = useUI();
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [newCode, setNewCode] = useState('');
 
@@ -39,7 +41,7 @@ export const Coupons = () => {
 
   const copyCode = (code: string) => {
     navigator.clipboard.writeText(code);
-    alert('تم نسخ الكود: ' + code);
+    showToast('تم نسخ الكود: ' + code, 'info');
   };
 
   return (

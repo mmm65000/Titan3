@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Card, Input, Button } from '../components/GlassUI';
 import { Send, Phone, MessageCircle, MoreVertical, Search, User } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const UnifiedInbox = () => {
+  const { showToast } = useUI();
   const [activeChat, setActiveChat] = useState<string | null>(null);
   const [inputText, setInputText] = useState('');
   const [chats, setChats] = useState<any[]>([]);
@@ -93,7 +95,7 @@ export const UnifiedInbox = () => {
                      </div>
                   </div>
                   <div className="flex gap-2">
-                     <button className="p-2 hover:bg-slate-100 rounded-lg text-slate-500" onClick={() => alert('جاري الاتصال...')}><Phone size={18} /></button>
+                     <button className="p-2 hover:bg-slate-100 rounded-lg text-slate-500" onClick={() => showToast('جاري الاتصال...', 'info')}><Phone size={18} /></button>
                      <button className="p-2 hover:bg-slate-100 rounded-lg text-slate-500"><MoreVertical size={18} /></button>
                   </div>
                </div>

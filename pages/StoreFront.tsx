@@ -1,11 +1,15 @@
+
 import React, { useState, useEffect } from 'react';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useParams } from 'react-router-dom';
 import { Product } from '../types';
 import { ShoppingCart, Search, Filter, ShoppingBag, ArrowRight, Star, Heart } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export const StoreFront = () => {
+  const { showToast } = useUI();
   const { storeId } = useParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -29,7 +33,7 @@ export const StoreFront = () => {
         const currentQtyInCart = existing ? existing.quantity : 0;
         
         if (currentQtyInCart + 1 > product.stock) {
-            alert('عذراً، الكمية المطلوبة غير متوفرة في المخزون.');
+            showToast('عذراً، الكمية المطلوبة غير متوفرة في المخزون.', 'warning');
             return prev;
         }
 
@@ -58,7 +62,7 @@ export const StoreFront = () => {
         items: cartItems
     };
     db.addEOrder(order);
-    alert('تم إرسال الطلب بنجاح! سيتم مراجعته وشحنه قريباً.');
+    showToast('تم إرسال الطلب بنجاح! سيتم مراجعته وشحنه قريباً.', 'success');
     setCartItems([]);
     setIsCartOpen(false);
   };

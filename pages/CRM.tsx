@@ -1,8 +1,10 @@
+
 import React, { useState, useEffect } from 'react';
 import { Card, Button, Input, ConfirmationModal } from '../components/GlassUI';
 import { db } from '../services/mockDb';
 import { Customer } from '../types';
 import { Search, UserPlus, Phone, Mail, Star, History, Trash2, X, Save } from 'lucide-react';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate } from 'react-router-dom';
 
 const CustomerModal = ({ isOpen, onClose, onSave }: { isOpen: boolean; onClose: () => void; onSave: (c: Customer) => void }) => {

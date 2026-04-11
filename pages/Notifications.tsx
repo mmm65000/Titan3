@@ -1,8 +1,10 @@
+
 import React, { useState, useEffect } from 'react';
 import { Card, Button } from '../components/GlassUI';
 import { db } from '../services/mockDb';
 import { AppNotification } from '../types';
 import { Bell, CheckCircle, AlertTriangle, Info, XCircle, Check } from 'lucide-react';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate } from 'react-router-dom';
 
 export const Notifications = () => {

@@ -2,14 +2,16 @@ import React, { useState } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { MessageCircle, Phone, Mail, FileText, CheckCircle } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const Support = () => {
+  const { showToast } = useUI();
   const [form, setForm] = useState({ name: '', phone: '', subject: '', details: '' });
   const [sent, setSent] = useState(false);
 
   const handleSubmit = () => {
     if (!form.subject || !form.details) {
-      alert('يرجى تعبئة الموضوع والتفاصيل');
+      showToast('يرجى تعبئة الموضوع والتفاصيل', 'warning');
       return;
     }
     

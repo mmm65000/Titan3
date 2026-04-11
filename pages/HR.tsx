@@ -1,11 +1,15 @@
+
 import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Employee } from '../types';
 import { UserPlus, Calendar, DollarSign, UserCheck, Clock, LogIn, LogOut, X, Save } from 'lucide-react';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate } from 'react-router-dom';
 
 const AttendanceModal = ({ isOpen, onClose, employees }: { isOpen: boolean; onClose: () => void; employees: Employee[] }) => {
+  const { showToast } = useUI();
   const [selectedEmp, setSelectedEmp] = useState('');
   
   if (!isOpen) return null;
@@ -26,7 +30,7 @@ const AttendanceModal = ({ isOpen, onClose, employees }: { isOpen: boolean; onCl
     const action = type === 'IN' ? 'تسجيل دخول' : 'تسجيل خروج';
     const time = new Date().toLocaleTimeString('ar-SA');
     
-    alert(`تم ${action} للموظف ${empName} الساعة ${time}`);
+    showToast(`تم ${action} للموظف ${empName} الساعة ${time}`, 'success');
     onClose();
   };
 

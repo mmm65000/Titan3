@@ -1,5 +1,7 @@
+
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { 
@@ -233,6 +235,14 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
   const [isSyncing, setIsSyncing] = useState(false);
   const [unreadNotifications, setUnreadNotifications] = useState(db.getUnreadNotificationCount());
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  
+  const handleSync = async () => {
+    if (!navigator.onLine) return;
+    setIsSyncing(true);
+    await db.syncWithServer();
+    setPendingSync(0);
+    setIsSyncing(false);
+  };
 
   // Sync Logic
   useEffect(() => {
@@ -255,14 +265,6 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       window.removeEventListener('db-change', handleDbChange);
     };
   }, []);
-
-  const handleSync = async () => {
-    if (!navigator.onLine) return;
-    setIsSyncing(true);
-    await db.syncWithServer();
-    setPendingSync(0);
-    setIsSyncing(false);
-  };
 
   const filteredMenu = DEFAULT_MENU_ITEMS.filter((item: any) => {
     if (!item.visible) return false;

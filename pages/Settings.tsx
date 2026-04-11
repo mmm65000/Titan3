@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Tenant } from '../types';
 import { Save, Upload, Settings as SettingsIcon, Bell, Lock, Image as ImageIcon } from 'lucide-react';
 
 export const Settings = () => {
+  const { showToast } = useUI();
   const [tenant, setTenant] = useState<Tenant | null>(null);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermission>(Notification.permission);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -16,8 +18,8 @@ export const Settings = () => {
   const handleSave = () => {
     if (tenant) {
       db.updateTenant(tenant);
-      alert('تم حفظ الإعدادات بنجاح');
-      window.location.reload(); // To refresh context
+      showToast('تم حفظ الإعدادات بنجاح', 'success');
+      setTimeout(() => window.location.reload(), 1500); // To refresh context
     }
   };
 
@@ -35,7 +37,7 @@ export const Settings = () => {
 
   const requestNotificationPermission = () => {
     if (!("Notification" in window)) {
-      alert("هذا المتصفح لا يدعم التنبيهات.");
+      showToast("هذا المتصفح لا يدعم التنبيهات.", "warning");
       return;
     }
     

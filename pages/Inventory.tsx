@@ -1,10 +1,13 @@
+
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, Button, Input, ConfirmationModal } from '../components/GlassUI';
 import { db } from '../services/mockDb';
 import { Product } from '../types';
 import { Search, Filter, Plus, Edit, AlertTriangle, TrendingDown, ArrowRightLeft, Package, Calendar, Tag, Box, Trash2, X, Check, Save, WifiOff, Image as ImageIcon, Upload, GripHorizontal } from 'lucide-react';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useUI } from '../contexts/UIContext';
 
 // --- Reusable Modal for Managing Lists (Units, Categories) ---
 const MasterDataModal = ({ isOpen, onClose, title, items, onAdd, onEdit, onDelete }: { 
@@ -92,6 +95,7 @@ const MasterDataModal = ({ isOpen, onClose, title, items, onAdd, onEdit, onDelet
 };
 
 const TransferModal = ({ isOpen, onClose, products }: { isOpen: boolean; onClose: () => void; products: Product[] }) => {
+  const { showToast } = useUI();
   const [selectedProduct, setSelectedProduct] = useState('');
   const [toBranch, setToBranch] = useState('فرع الشمال');
   const [quantity, setQuantity] = useState(0);
@@ -101,7 +105,7 @@ const TransferModal = ({ isOpen, onClose, products }: { isOpen: boolean; onClose
   const handleTransfer = () => {
      if(!selectedProduct || quantity <= 0) return;
      db.transferStock(selectedProduct, 'الفرع الرئيسي', toBranch, quantity);
-     alert('تم تحويل المخزون بنجاح وتسجيل الحركة في النظام.');
+     showToast('تم تحويل المخزون بنجاح وتسجيل الحركة في النظام.', 'success');
      onClose();
   };
 
@@ -421,6 +425,7 @@ const ProductModal = ({ isOpen, onClose, product, onSave, units, categories, onO
 };
 
 export const Inventory = () => {
+  const { showToast } = useUI();
   const [products, setProducts] = useState<Product[]>([]);
   const [units, setUnits] = useState<any[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
@@ -442,6 +447,12 @@ export const Inventory = () => {
   const location = useLocation();
   const [showLowStock, setShowLowStock] = useState(false);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
+  
+  const refreshData = () => {
+    setProducts(db.getProducts());
+    setUnits(db.getUnits());
+    setCategories(db.getCategories());
+  };
 
   useEffect(() => {
     refreshData();
@@ -456,12 +467,6 @@ export const Inventory = () => {
         window.removeEventListener('offline', handleStatus);
     };
   }, [location.pathname]);
-
-  const refreshData = () => {
-    setProducts(db.getProducts());
-    setUnits(db.getUnits());
-    setCategories(db.getCategories());
-  };
 
   const handleAiAnalysis = () => {
     setShowAiAnalysis(true);

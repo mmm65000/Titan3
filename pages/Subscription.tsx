@@ -1,6 +1,9 @@
+
 import React, { useState } from 'react';
-import { Card, Button } from '../components/GlassUI';
+import { Card, Button, ConfirmModal } from '../components/GlassUI';
 import { Check, Star, ShieldCheck, AlertTriangle, Loader2 } from 'lucide-react';
+import { useUI } from '../contexts/UIContext';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useLocation } from 'react-router-dom';
 
 const PlanCard = ({ title, price, features, recommended = false, onSelect }: any) => (
@@ -30,23 +33,39 @@ const PlanCard = ({ title, price, features, recommended = false, onSelect }: any
 );
 
 export const Subscription = () => {
+  const { showToast } = useUI();
   const location = useLocation();
   const isExpired = location.search.includes('expired=true');
   const [processingPlan, setProcessingPlan] = useState<string | null>(null);
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
 
   const handleSelectPlan = (plan: string) => {
-    if(confirm(`هل تود الاشتراك في باقة ${plan}؟ سيتم تحويلك لبوابة الدفع.`)) {
-      setProcessingPlan(plan);
-      setTimeout(() => {
-          setProcessingPlan(null);
-          alert(`تم الاشتراك في باقة ${plan} بنجاح! (تمت المحاكاة)`);
-          window.location.href = '/';
-      }, 3000);
-    }
+    setSelectedPlan(plan);
+    setIsConfirmOpen(true);
+  };
+
+  const executeSubscription = () => {
+    if (!selectedPlan) return;
+    const plan = selectedPlan;
+    setProcessingPlan(plan);
+    setIsConfirmOpen(false);
+    setTimeout(() => {
+        setProcessingPlan(null);
+        showToast(`تم الاشتراك في باقة ${plan} بنجاح! (تمت المحاكاة)`, 'success');
+        window.location.href = '/';
+    }, 3000);
   };
 
   return (
     <div className="space-y-8 py-10 relative">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="تأكيد الاشتراك"
+        message={`هل تود الاشتراك في باقة ${selectedPlan}؟ سيتم تحويلك لبوابة الدفع.`}
+        onConfirm={executeSubscription}
+        onCancel={() => setIsConfirmOpen(false)}
+      />
       {processingPlan && (
           <div className="fixed inset-0 z-50 bg-white/80 backdrop-blur-md flex flex-col items-center justify-center">
               <Loader2 size={64} className="text-blue-600 animate-spin mb-4" />

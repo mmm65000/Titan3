@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Search, RotateCcw, AlertTriangle, FileText, Check } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const Returns = () => {
+  const { showToast } = useUI();
   const [searchId, setSearchId] = useState('');
   const [sale, setSale] = useState<any>(null);
 
@@ -31,7 +33,7 @@ export const Returns = () => {
         total: 4700
       });
     } else {
-      alert('لم يتم العثور على الفاتورة. جرب رقم 1001 أو فاتورة حديثة');
+      showToast('لم يتم العثور على الفاتورة. جرب رقم 1001 أو فاتورة حديثة', 'error');
     }
   };
 
@@ -39,7 +41,7 @@ export const Returns = () => {
      if(!sale) return;
      // For this logic, assume returning everything for simplicity of UI
      db.processReturn(sale.id, sale.items);
-     alert('تم تأكيد الاسترجاع وتحديث المخزون');
+     showToast('تم تأكيد الاسترجاع وتحديث المخزون', 'success');
      setSale(null);
      setSearchId('');
   };

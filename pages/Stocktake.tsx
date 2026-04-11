@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Button, Input } from '../components/GlassUI';
+import { Card, Button, Input, ConfirmModal } from '../components/GlassUI';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Product } from '../types';
 import { ClipboardCheck, Search, Save, AlertTriangle, CheckCircle, RefreshCw } from 'lucide-react';
 
@@ -9,9 +10,11 @@ interface StockItem extends Product {
 }
 
 export const Stocktake = () => {
+  const { showToast } = useUI();
   const [items, setItems] = useState<StockItem[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState<'ALL' | 'MISMATCH'>('ALL');
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
   useEffect(() => {
     // Initialize stocktake with current system stock
@@ -37,20 +40,30 @@ export const Stocktake = () => {
   const commitAdjustments = () => {
     const changed = items.filter(i => getVariance(i) !== 0);
     if (changed.length === 0) return;
+    setIsConfirmOpen(true);
+  };
+
+  const executeAdjustments = () => {
+    const changed = items.filter(i => getVariance(i) !== 0);
+    // Create payload for DB
+    const adjustments = changed.map(item => ({ id: item.id, newStock: item.countedStock }));
+    db.adjustStock(adjustments);
     
-    if (confirm(`هل أنت متأكد من تسوية المخزون لـ ${changed.length} منتجات؟`)) {
-       // Create payload for DB
-       const adjustments = changed.map(item => ({ id: item.id, newStock: item.countedStock }));
-       db.adjustStock(adjustments);
-       
-       alert('تم تحديث المخزون بنجاح وتسجيل الفروقات.');
-       // Refresh local state to match "new" system stock
-       setItems(prev => prev.map(p => ({ ...p, stock: p.countedStock })));
-    }
+    showToast('تم تحديث المخزون بنجاح وتسجيل الفروقات.', 'success');
+    // Refresh local state to match "new" system stock
+    setItems(prev => prev.map(p => ({ ...p, stock: p.countedStock })));
+    setIsConfirmOpen(false);
   };
 
   return (
     <div className="space-y-6">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="تأكيد التسوية"
+        message={`هل أنت متأكد من تسوية المخزون لـ ${items.filter(i => getVariance(i) !== 0).length} منتجات؟`}
+        onConfirm={executeAdjustments}
+        onCancel={() => setIsConfirmOpen(false)}
+      />
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-black text-slate-800">الجرد والتسويات</h1>

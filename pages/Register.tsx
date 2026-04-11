@@ -1,11 +1,15 @@
+
 import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { useUI } from '../contexts/UIContext';
+// Fix: Re-importing from react-router-dom to resolve module export errors
 import { useNavigate, Link } from 'react-router-dom';
 import { Input, Button, Card } from '../components/GlassUI';
 import { motion } from 'framer-motion';
 import { Store, User, Mail, Lock } from 'lucide-react';
 
 export const Register = () => {
+  const { showToast } = useUI();
   const [formData, setFormData] = useState({ storeName: '', ownerName: '', email: '', password: '' });
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -13,7 +17,7 @@ export const Register = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.storeName || !formData.email || !formData.password) {
-      alert('الرجاء تعبئة جميع الحقول المطلوبة');
+      showToast('الرجاء تعبئة جميع الحقول المطلوبة', 'error');
       return;
     }
 
@@ -21,7 +25,7 @@ export const Register = () => {
     if (success) {
       navigate('/');
     } else {
-      alert('حدث خطأ أثناء إنشاء الحساب');
+      showToast('حدث خطأ أثناء إنشاء الحساب', 'error');
     }
   };
 

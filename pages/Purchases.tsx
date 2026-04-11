@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Truck, Plus, FileText, Phone, X, Save, CheckCircle } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 const PurchaseOrderModal = ({ isOpen, onClose, onSave }: { isOpen: boolean; onClose: () => void; onSave: (po: any) => void }) => {
   const [supplier, setSupplier] = useState('');
@@ -97,6 +98,7 @@ const PurchaseOrderModal = ({ isOpen, onClose, onSave }: { isOpen: boolean; onCl
 };
 
 export const Purchases = () => {
+  const { showToast } = useUI();
   const [orders, setOrders] = useState<any[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -127,7 +129,7 @@ export const Purchases = () => {
   const handleReceive = (id: string) => {
     db.receivePurchaseOrder(id);
     setOrders(prev => prev.map(o => o.id === id ? { ...o, status: 'RECEIVED' } : o));
-    alert('تم استلام الشحنة وتحديث المخزون بنجاح');
+    showToast('تم استلام الشحنة وتحديث المخزون بنجاح', 'success');
   };
 
   const suppliers = [

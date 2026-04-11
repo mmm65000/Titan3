@@ -3,118 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- سياسة أمان المحتوى: السماح بالموارد المحلية والصور الضرورية -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://images.unsplash.com https://ui-avatars.com https://fonts.googleapis.com https://fonts.gstatic.com;">
     <title>TITAN | Smart ERP Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              cairo: ['Cairo', 'sans-serif'],
-            },
-            colors: {
-              glass: {
-                50: 'rgba(255, 255, 255, 0.4)',
-                100: 'rgba(255, 255, 255, 0.6)',
-                200: 'rgba(255, 255, 255, 0.7)',
-                300: 'rgba(255, 255, 255, 0.8)',
-                border: 'rgba(255, 255, 255, 0.5)',
-                text: '#1e293b',
-              },
-              primary: {
-                DEFAULT: '#4f46e5',
-                light: '#818cf8',
-                dark: '#3730a3',
-              }
-            },
-            boxShadow: {
-              'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.1)',
-              'glass-sm': '0 4px 16px 0 rgba(31, 38, 135, 0.05)',
-              'neumorph': '20px 20px 60px #d1d5db, -20px -20px 60px #ffffff',
-              'neumorph-sm': '6px 6px 12px #c9ccd1, -6px -6px 12px #ffffff',
-              'neumorph-inset': 'inset 6px 6px 12px #c9ccd1, inset -6px -6px 12px #ffffff',
-              'floating': '0 10px 40px -10px rgba(0,0,0,0.1)'
-            },
-            backdropBlur: {
-              'xs': '2px',
-            }
-          },
-        },
-      }
-    </script>
-    <style>
-      body {
-        font-family: 'Cairo', sans-serif;
-        background-color: #eef2f6;
-        background-image: 
-          radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%), 
-          radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.15) 0px, transparent 50%), 
-          radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%), 
-          radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%);
-        background-attachment: fixed;
-        min-height: 100vh;
-        color: #334155;
-      }
-      
-      /* Smooth transitions */
-      * {
-        transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
-        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-        transition-duration: 200ms;
-      }
-
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: rgba(156, 163, 175, 0.3);
-        border-radius: 10px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: rgba(107, 114, 128, 0.5);
-      }
-      
-      .glass-panel {
-        background: rgba(255, 255, 255, 0.65);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-      }
-      
-      .glass-input {
-        background: rgba(239, 246, 255, 0.5);
-        box-shadow: inset 2px 2px 5px rgba(209, 213, 219, 0.5), inset -3px -3px 7px rgba(255, 255, 255, 0.8);
-      }
-
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.564.0",
-    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
-    "framer-motion": "https://esm.sh/framer-motion@^12.34.0",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "recharts": "https://esm.sh/recharts@^3.7.0",
-    "jspdf": "https://esm.sh/jspdf@^4.1.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "jspdf-autotable": "https://esm.sh/jspdf-autotable@^5.0.7",
-    "i18next": "https://esm.sh/i18next@^25.8.7",
-    "react-i18next": "https://esm.sh/react-i18next@^16.5.4",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4",
-    "vite": "https://esm.sh/vite@^7.3.1"
-  }
-}
-</script>
-</head>
+  </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/main.tsx"></script>
+    <!-- ربط ملف المدخل الرئيسي مباشرة -->
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

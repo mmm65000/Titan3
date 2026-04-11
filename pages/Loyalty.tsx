@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button, Input } from '../components/GlassUI';
 import { Gift, Award, TrendingUp, Settings, Users, Crown, Star } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 
 export const Loyalty = () => {
+  const { showToast } = useUI();
   const [tiers, setTiers] = useState([
     { name: 'البرونزي', minPoints: 0, multiplier: 1, color: 'from-orange-400 to-amber-600' },
     { name: 'الفضي', minPoints: 1000, multiplier: 1.5, color: 'from-slate-300 to-slate-500' },
@@ -24,7 +26,7 @@ export const Loyalty = () => {
 
   const handleSave = () => {
     db.saveLoyaltySettings(settings);
-    alert('تم حفظ إعدادات الولاء بنجاح');
+    showToast('تم حفظ إعدادات الولاء بنجاح', 'success');
   };
 
   return (

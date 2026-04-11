@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card, Button } from '../components/GlassUI';
 import { ShoppingBag, Truck, CheckCircle, Clock, X, User, Phone, MapPin, Package, ArrowRight, Save } from 'lucide-react';
 import { db } from '../services/mockDb';
+import { useUI } from '../contexts/UIContext';
 import { Sale } from '../types';
 
 const OrderDetailsModal = ({ order, isOpen, onClose, onUpdateStatus }: { order: any, isOpen: boolean, onClose: () => void, onUpdateStatus: (id: string, status: string) => void }) => {
@@ -98,6 +99,7 @@ const OrderDetailsModal = ({ order, isOpen, onClose, onUpdateStatus }: { order: 
 };
 
 export const EOrders = () => {
+  const { showToast } = useUI();
   const [orders, setOrders] = useState<any[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<any>(null);
 
@@ -115,7 +117,7 @@ export const EOrders = () => {
             orderToUpdate.items.forEach((item: any) => {
                 db.updateProductStock(item.id, item.quantity, 'REMOVE');
             });
-            alert(`تم شحن الطلب #${id} وخصم الكميات من المخزون.`);
+            showToast(`تم شحن الطلب #${id} وخصم الكميات من المخزون.`, 'success');
         }
     } else if (newStatus === 'DELIVERED') {
         // Create Sale Record
@@ -137,7 +139,7 @@ export const EOrders = () => {
         };
         // Pass false to updateInventory because stock was already deducted when SHIPPED
         db.addSale(sale, false);
-        alert(`تم توصيل الطلب #${id} وإضافته إلى سجل المبيعات المالية.`);
+        showToast(`تم توصيل الطلب #${id} وإضافته إلى سجل المبيعات المالية.`, 'success');
     }
 
     const updatedOrder = { ...orderToUpdate, status: newStatus };

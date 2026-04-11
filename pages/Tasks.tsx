@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Button, Input } from '../components/GlassUI';
+import { Card, Button, Input, ConfirmModal } from '../components/GlassUI';
 import { CheckCircle, Circle, Plus, Calendar, Clock, AlertCircle, Trash2 } from 'lucide-react';
 import { db } from '../services/mockDb';
 
@@ -14,6 +14,8 @@ interface Task {
 export const Tasks = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [newTask, setNewTask] = useState('');
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     setTasks(db.getTasks());
@@ -44,10 +46,17 @@ export const Tasks = () => {
   };
 
   const deleteTask = (id: string) => {
-    if(confirm('حذف المهمة؟')) {
-      db.deleteTask(id);
+    setPendingDeleteId(id);
+    setIsConfirmOpen(true);
+  };
+
+  const executeDelete = () => {
+    if (pendingDeleteId) {
+      db.deleteTask(pendingDeleteId);
       setTasks(db.getTasks());
     }
+    setIsConfirmOpen(false);
+    setPendingDeleteId(null);
   };
 
   const getPriorityColor = (p: string) => {
@@ -61,6 +70,14 @@ export const Tasks = () => {
 
   return (
     <div className="space-y-6">
+      <ConfirmModal 
+        isOpen={isConfirmOpen}
+        title="حذف المهمة"
+        message="هل أنت متأكد من حذف هذه المهمة؟"
+        onConfirm={executeDelete}
+        onCancel={() => setIsConfirmOpen(false)}
+        variant="danger"
+      />
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-black text-slate-800">المهام اليومية</h1>
